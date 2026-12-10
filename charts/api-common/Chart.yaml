@@ -1,0 +1,6 @@
+apiVersion: v2
+name: api-common
+description: Standard Helm chart for IDP-managed APIs
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

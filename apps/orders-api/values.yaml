@@ -1,0 +1,10 @@
+replicaCount: 1
+
+image:
+  repository: "<AWS_ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/orders-api"
+  tag: "initial" # Updated automatically by GitHub Actions CI
+
+ingress:
+  enabled: false
+  host: "orders-api.dev.example.com"
+  

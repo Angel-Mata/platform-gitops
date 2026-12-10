@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: karpenter
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: public.ecr.aws/karpenter
+      chart: karpenter
+      targetRevision: "1.1.1"
+      helm:
+        valuesObject:
+          settings:
+            clusterName: "idp-dev-eks"
+            interruptionQueue: "Karpenter-idp-dev-eks" # Replace with output: karpenter_queue_name
+          tolerations:
+            - key: CriticalAddonsOnly
+              operator: Equal
+              value: "true"
+              effect: NoSchedule
+    - repoURL: https://github.com/Angel-Mata/platform-gitops.git
+      targetRevision: main
+      path: infrastructure/karpenter
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      

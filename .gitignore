@@ -1,0 +1,14 @@
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Helm temporary packages & dependencies
+*.tgz
+charts/*/charts/
+
+# Local Kubernetes / Secrets safety net
+*kubeconfig*
+.env
+*.secret.yaml
